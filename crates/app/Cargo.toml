@@ -27,6 +27,10 @@ arke-remote.workspace = true
 arke-ui.workspace = true
 # The video host's protocol and loop; on Linux its frames' shared memory (#37)
 arke-video.workspace = true
+strata-organize.workspace = true
+strata-journal.workspace = true
+strata-win.workspace = true
+notify.workspace = true
 gpui.workspace = true
 gpui_platform.workspace = true
 flume.workspace = true

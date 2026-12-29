@@ -51,6 +51,7 @@ mod context_menu;
 mod exclude_box;
 mod files;
 mod general;
+mod organizer;
 mod own_commands;
 mod registry;
 mod reset;
@@ -202,6 +203,8 @@ pub(crate) struct SettingsPanel {
     menu_rows: super::menuprefs::RowKeys,
     /// Context menu › Custom commands: the form, and the keyboard on the rows.
     own_commands: own_commands::OwnCommands,
+    /// Rule editor and preview/apply/undo flow for Strata's organizer.
+    organizer: Entity<organizer::Page>,
     /// Context menu › Customize menu order, while it is open: a page of its own over the Context
     /// menu page (#1431).
     pub(super) menu_editor: Option<super::menu_editor::Editor>,
@@ -867,6 +870,7 @@ impl SettingsPanel {
         ));
         let shortcuts = shortcuts::Page::new(window, cx);
         let search = search::Search::new(window, cx);
+        let organizer = cx.new(organizer::Page::new);
         // List fonts in the background; there can be hundreds.
         let text_system = Arc::clone(cx.text_system());
         cx.spawn(async move |this, cx| {
@@ -919,6 +923,7 @@ impl SettingsPanel {
             app_input,
             menu_rows: super::menuprefs::RowKeys::default(),
             own_commands: own_commands::OwnCommands::new(cx),
+            organizer,
             menu_editor: None,
             route_input,
             copy_input,
@@ -1491,6 +1496,24 @@ impl SettingsPanel {
                 return super::menu_editor::draw(editor, s, &ui, window, cx);
             }
             search::page(selected);
+            if def.id == registry::PageId::FileOrganizer {
+                search::finish();
+                let title = page_title(def);
+                return vec![
+                    div()
+                        .pb(theme::s_4())
+                        .child(
+                            div()
+                                .id("settings-page-title")
+                                .a11y(gpui::Role::Heading, title.clone())
+                                .aria_level(1)
+                                .map(theme::type_page_title)
+                                .child(title),
+                        )
+                        .into_any_element(),
+                    self.organizer.clone().into_any_element(),
+                ];
+            }
             let cards = registry::draw_page(def.id, &page, cx);
             search::finish();
             let title = page_title(def);

@@ -364,6 +364,7 @@ dependencies = [
  "log",
  "minisign",
  "minisign-verify",
+ "notify",
  "parking_lot",
  "percent-encoding",
  "proptest",
@@ -373,6 +374,9 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2 0.11.1",
+ "strata-journal",
+ "strata-organize",
+ "strata-win",
  "tar",
  "tempfile",
  "thiserror 2.0.21",
@@ -7709,6 +7713,40 @@ name = "static_assertions"
 version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a2eb9349b6444b326872e140eb1cf5e7c522154d69e7a0ffb0fb81c06b37543f"
+
+[[package]]
+name = "strata-journal"
+version = "0.15.2"
+dependencies = [
+ "log",
+ "serde",
+ "serde_json",
+ "sha2 0.11.1",
+ "strata-win",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "strata-organize"
+version = "0.15.2"
+dependencies = [
+ "chrono",
+ "parking_lot",
+ "serde",
+ "serde_json",
+ "unicode-normalization",
+]
+
+[[package]]
+name = "strata-win"
+version = "0.15.2"
+dependencies = [
+ "anyhow",
+ "log",
+ "thiserror 2.0.21",
+ "windows 0.62.2",
+ "windows-core 0.62.2",
+]
 
 [[package]]
 name = "strict-num"

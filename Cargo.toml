@@ -10,6 +10,9 @@ members = [
     "crates/notes",
     "crates/platform",
     "crates/remote",
+    "crates/strata-organize",
+    "crates/strata-journal",
+    "crates/strata-win",
     "crates/ui",
     "crates/video",
     "crates/video-host",
@@ -56,6 +59,9 @@ arke-lang = { path = "crates/lang" }
 arke-notes = { path = "crates/notes" }
 arke-platform = { path = "crates/platform" }
 arke-remote = { path = "crates/remote" }
+strata-organize = { path = "crates/strata-organize" }
+strata-journal = { path = "crates/strata-journal" }
+strata-win = { path = "crates/strata-win" }
 arke-ui = { path = "crates/ui" }
 arke-video = { path = "crates/video" }
 

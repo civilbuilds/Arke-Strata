@@ -7681,6 +7681,24 @@ settings.page_file_ops:
   uk: Операції з файлами
   sk: Operácie so súbormi
   cs: Operace se soubory
+settings.file_organizer:
+  en: "File Organizer"
+  zh-TW: "檔案整理器"
+  zh-CN: "文件整理器"
+  de: "Dateiorganisator"
+  es: "Organizador de archivos"
+  pt-BR: "Organizador de arquivos"
+  ja: "ファイル整理"
+  ru: "Органайзер файлов"
+  fr: "Organisateur de fichiers"
+  ko: "파일 정리"
+  th: "จัดระเบียบไฟล์"
+  vi: Sắp xếp tệp
+  it: Organizzatore di file
+  pl: Organizator plików
+  uk: Організатор файлів
+  sk: Organizátor súborov
+  cs: Organizátor souborů
 settings.page_integration:
   en: "Integration"
   zh-TW: "整合"

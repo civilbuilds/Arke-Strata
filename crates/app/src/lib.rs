@@ -190,6 +190,12 @@ mod update_sig;
 mod video_host;
 #[cfg(target_family = "wasm")]
 pub mod web;
+
+/// Strata's file organization, transaction journal, and Windows safety integrations.
+///
+/// The engines are available here for Arke features and external consumers; UI controls and
+/// automatic watcher startup are intentionally not activated until a user enables organizer rules.
+pub mod strata;
 mod whats_new;
 mod window_place;
 mod workspace;
@@ -603,6 +609,15 @@ fn app_main(mut args: Args) {
     }
     // Logs where the UI thread is held up for more than half a second (`ui_stall.rs`).
     ui_stall::start();
+
+    // Automatic organizer rules are opt-in in organizer.json; keep the watcher alive for the
+    // process and let it refresh subscriptions when that file changes.
+    let _strata_watcher = (bench.is_none()).then(|| {
+        let settings_path = settings::default_path()
+            .unwrap_or_else(|| std::env::temp_dir().join("Arke").join("settings.json"));
+        let rules_path = settings_path.with_file_name("organizer.json");
+        strata::watcher::Service::start(rules_path)
+    });
 
     // gpui on Windows quits when the last window closes; Arke decides itself: it may stay in the
     // background, and finishes file operations first (`finish_first.rs`).
